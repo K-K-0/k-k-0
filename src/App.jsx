@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react'
-import { profile, pipeline, experience, skills, projects, deployment, education } from './data.js'
+import { profile, pipeline, experience, skills, projects, deployment, education, certifications } from './data.js'
 
 const focus = 'focus-visible:outline-3 focus-visible:outline-offset-3 focus-visible:outline-cyan-300'
 const glass = 'rounded-3xl border border-white/10 bg-white/5 p-5 sm:p-7 backdrop-blur transition duration-300 hover:-translate-y-1 hover:border-violet-400/60 hover:shadow-2xl hover:shadow-violet-500/20'
@@ -68,6 +68,7 @@ export default function App() {
           <div className="mt-8 flex flex-col gap-3 text-center sm:flex-row">
             <a href="#projects" className={`rounded-full bg-linear-to-r from-violet-500 to-cyan-500 px-7 py-3 font-semibold text-slate-950 transition hover:scale-105 ${focus}`}>See my projects</a>
             <a href={profile.github} target="_blank" rel="noopener noreferrer" className={`rounded-full border border-white/20 px-7 py-3 font-semibold transition hover:bg-white/10 ${focus}`}>GitHub profile</a>
+            <a href={profile.linkedin} target="_blank" rel="noopener noreferrer" className={`rounded-full border border-white/20 px-7 py-3 font-semibold transition hover:bg-white/10 ${focus}`}>LinkedIn</a>
           </div>
         </div>
 
@@ -117,15 +118,18 @@ export default function App() {
         </Section>
 
         <Section id="skills" title="Skills">
-          <ul className="flex flex-wrap gap-2 sm:gap-3">
-            {skills.map((s, i) => (
-              <li key={s}>
-                <Reveal delay={i * 30}>
-                  <span className="block rounded-full border border-white/10 bg-white/5 px-3 py-2 text-sm font-semibold transition hover:-translate-y-1 hover:border-cyan-300 hover:text-cyan-300 sm:px-4">{s}</span>
-                </Reveal>
-              </li>
+          <div className="grid gap-4 sm:gap-6 md:grid-cols-2">
+            {skills.map(([group, items]) => (
+              <Reveal key={group}>
+                <div className={`${glass} h-full`}>
+                  <h3 className="font-display text-lg font-bold">{group}</h3>
+                  <ul className="mt-4 flex flex-wrap gap-2">
+                    {items.map(x => <li key={x} className="rounded-full border border-white/10 bg-white/5 px-3 py-1.5 text-sm">{x}</li>)}
+                  </ul>
+                </div>
+              </Reveal>
             ))}
-          </ul>
+          </div>
         </Section>
 
         <Section id="projects" title="Projects">
@@ -151,9 +155,12 @@ export default function App() {
                       {p.points.map(x => <li key={x}>{x}</li>)}
                     </ul>
                   )}
-                  <a href={p.link} target="_blank" rel="noopener noreferrer" className={`mt-auto pt-6 font-semibold text-cyan-300 hover:underline ${focus}`}>
-                    {p.link.includes('github.com') ? 'View code on GitHub' : 'View project files'} →
-                  </a>
+                  <div className="mt-auto flex flex-wrap gap-x-6 pt-6 font-semibold text-cyan-300">
+                    {p.demo && <a href={p.demo} target="_blank" rel="noopener noreferrer" className={`py-2 hover:underline ${focus}`}>Try live demo</a>}
+                    <a href={p.link} target="_blank" rel="noopener noreferrer" className={`py-2 hover:underline ${focus}`}>
+                      {p.link.includes('github.com') ? 'View code on GitHub' : 'View project files'}
+                    </a>
+                  </div>
                 </article>
               </Reveal>
             ))}
@@ -184,6 +191,10 @@ export default function App() {
               </Reveal>
             ))}
           </div>
+          <h3 className="mt-10 mb-3 font-display text-xl font-bold">Certifications</h3>
+          <ul className="list-disc space-y-1 pl-5 text-slate-300 marker:text-violet-400">
+            {certifications.map(c => <li key={c}>{c}</li>)}
+          </ul>
         </Section>
       </main>
 
