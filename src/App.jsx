@@ -31,24 +31,6 @@ const Section = ({ id, title, children }) => (
   </section>
 )
 
-function LatencyChart() {
-  const bars = [['Before', '~14 s', '100%', 'bg-violet-400'], ['After', '2–3 s', '18%', 'bg-cyan-400']]
-  return (
-    <figure className="mt-8 rounded-3xl border border-white/10 bg-white/5 p-7">
-      <figcaption className="mb-4 font-bold">RAG response latency (lower is better)</figcaption>
-      {bars.map(([label, value, width, color]) => (
-        <div key={label} className="mb-3 flex items-center gap-3 text-sm">
-          <span className="w-14">{label}</span>
-          <div className="h-5 flex-1">
-            <div className={`h-full rounded-full ${color} animate-[grow_1.2s_ease-out]`} style={{ width }} />
-          </div>
-          <strong className="w-12">{value}</strong>
-        </div>
-      ))}
-    </figure>
-  )
-}
-
 export default function App() {
   const [step, setStep] = useState(0)
   const [auto, setAuto] = useState(() => !window.matchMedia('(prefers-reduced-motion: reduce)').matches)
