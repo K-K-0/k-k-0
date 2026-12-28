@@ -2,7 +2,7 @@ const github = 'https://github.com/K-K-0'
 
 export const profile = {
   name: 'Aditya Yadav',
-  headline: 'Hi...',
+  headline: 'Hi.....',
   intro:
     'I build production-ready AI systems powered by Large Language Models, Agentic AI workflows and Retrieval-Augmented Generation (RAG). My focus is on building scalable, deployable AI applications rather than just research prototypes.',
   about:
