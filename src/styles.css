@@ -1,7 +1,20 @@
 @import "tailwindcss";
+
 @theme {
   --font-sans: 'Instrument Sans', system-ui, sans-serif;
   --font-display: 'Bricolage Grotesque', system-ui, sans-serif;
+  --animate-rise: rise .8s ease-out both;
+  --animate-drift: drift 14s ease-in-out infinite alternate;
+  --animate-shine: shine 6s linear infinite;
+
+  @keyframes rise { from { opacity: 0; transform: translateY(24px); } }
+  @keyframes drift { to { transform: translate(80px, 50px) scale(1.25); } }
+  @keyframes shine { to { background-position: 200% center; } }
 }
+
 html { scroll-behavior: smooth; }
-@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+}
