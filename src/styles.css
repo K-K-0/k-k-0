@@ -1,56 +1,44 @@
-@import url('https://fonts.googleapis.com/css2?family=Pixelify+Sans:wght@500;700&family=VT323&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap');
 @import "tailwindcss";
 
 @theme {
-  --font-sans: 'VT323', monospace;
-  --font-display: 'Pixelify Sans', monospace;
-  --animate-rise: rise .8s steps(6) both;
-  --animate-drift: none;
-  --animate-shine: none;
+  --font-sans: 'Plus Jakarta Sans', system-ui, sans-serif;
+  --font-display: 'Plus Jakarta Sans', system-ui, sans-serif;
+
+  /* these recolor the existing classes to soft pastels */
+  --color-slate-950: #faf8ff;
+  --color-slate-100: #28243d;
+  --color-slate-300: #4a4666;
+  --color-slate-400: #66627f;
+  --color-white: #5b47a8;
+  --color-violet-300: #7c5cd6;
+  --color-violet-400: #a48be8;
+  --color-violet-500: #7658cf;
+  --color-violet-600: #c4b0ff;
+  --color-cyan-300: #0f7173;
+  --color-cyan-400: #5cc8c4;
+  --color-cyan-500: #137f80;
+
+  --animate-rise: rise .8s ease-out both;
+  --animate-drift: drift 14s ease-in-out infinite alternate;
+  --animate-shine: shine 8s linear infinite;
   @keyframes rise { from { opacity: 0; transform: translateY(24px); } }
+  @keyframes drift { to { transform: translate(80px, 50px) scale(1.25); } }
+  @keyframes shine { to { background-position: 200% center; } }
+  @keyframes grow { from { width: 0; } }
 }
 
-html { scroll-behavior: smooth; font-size: 18px; }
+html { scroll-behavior: smooth; }
 
-/* night sky with square stars */
 #root > div {
-  background-color: #111a33;
   background-image:
-    linear-gradient(#fff9 0 0), linear-gradient(#fff6 0 0), linear-gradient(#fde68a99 0 0);
-  background-size: 4px 4px, 3px 3px, 4px 4px;
-  background-position: 20px 30px, 110px 90px, 70px 160px;
-  background-repeat: repeat;
+    linear-gradient(#7658cf12 1px, transparent 1px),
+    linear-gradient(90deg, #7658cf12 1px, transparent 1px);
+  background-size: 32px 32px;
 }
-@supports (background: paint(x)) { }
-#root > div { background-size: 4px 4px, 3px 3px, 4px 4px; }
-#root > div > [aria-hidden] { display: none; }
 
-/* square everything */
-#root * { border-radius: 0; }
-
-h1, h2, h3 { text-shadow: 4px 4px 0 #000a; }
-#root h1 { background: none; color: #a3e635; }
-
-/* stone panels */
 article, header .backdrop-blur, #deployment .backdrop-blur {
-  background: #2b3245;
-  border: 4px solid #000;
-  box-shadow: inset 4px 4px 0 #ffffff22, inset -4px -4px 0 #0006, 8px 8px 0 #0008;
-  padding: 1.5rem;
-}
-
-/* block buttons */
-button, header a, #skills li span {
-  border: 3px solid #000;
-  box-shadow: inset 3px 3px 0 #fff5, inset -3px -3px 0 #0006;
-}
-button:active, header a:active { box-shadow: inset -3px -3px 0 #fff5, inset 3px 3px 0 #0006; }
-
-/* grass and dirt */
-#contact {
-  border: 0;
-  border-top: 24px solid #4d9a3a;
-  background: conic-gradient(#6b4a2f 25%, #7a5636 0 50%, #5e4029 0 75%, #72502f 0) 0 0 / 32px 32px;
+  box-shadow: 0 18px 40px -24px #5b47a866;
 }
 
 @media (prefers-reduced-motion: reduce) {
