@@ -55,7 +55,7 @@ export const projects = [
       'FastAPI backend, containerized with Docker and deployed on AWS EC2.',
     ],
     link: `${github}/RAG-Agent`,
-    demo: 'https://rag-agentt-ten.vercel.app/',
+    demo: 'https://rag-agent-eight-wine.vercel.app',
   },
   {
     title: 'Smart MCQ Solver',
